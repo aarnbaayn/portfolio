@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aarón Bayón — Diseñador de Calzado y Accesorios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F4F1EC;
+  --black: #0C0C0C;
+  --gray: #888;
+  --mid: #333;
+  --accent: #B91C3A;
+  --border: rgba(12,12,12,0.1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--cream);color:var(--black);
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-weight:300;overflow-x:hidden;cursor:none;
+}
+
+.cursor{
+  position:fixed;width:7px;height:7px;
+  background:var(--black);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:width .18s,height .18s,background .18s;
+}
+.cursor.big{
+  width:38px;height:38px;background:transparent;
+  border:1px solid var(--black);
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.4rem 3rem;
+  background:rgba(244,241,236,0.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1rem;letter-spacing:.15em;
+  text-decoration:none;color:var(--black);
+}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{
+  font-family:'DM Mono',monospace;
+  font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;
+  text-decoration:none;color:var(--gray);transition:color .2s;
+}
+.nav-links a:hover{color:var(--black);}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:grid;
+  grid-template-columns:1fr 1fr;
+  padding-top:5rem;
+}
+.hero-left{
+  padding:4rem 3rem;
+  display:flex;flex-direction:column;justify-content:space-between;
+  border-right:1px solid var(--border);
+}
+.hero-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(5rem,10vw,9rem);
+  line-height:.9;letter-spacing:-.01em;
+  animation:fadeUp .9s ease both;
+}
+.hero-title .red{color:var(--accent);}
+.hero-desc{margin-top:2rem;animation:fadeUp .9s .15s ease both;}
+.hero-desc p{font-size:1.2rem;line-height:1.65;max-width:36ch;}
+.hero-desc em{font-style:italic;}
+.hero-meta{
+  display:flex;flex-direction:column;gap:.4rem;
+  animation:fadeUp .9s .3s ease both;
+}
+.hero-meta span{
+  font-family:'DM Mono',monospace;
+  font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);
+}
+.hero-right{position:relative;overflow:hidden;background:#111;}
+.hero-right img{
+  width:100%;height:100%;object-fit:cover;object-position:center top;
+  filter:grayscale(8%);transition:filter .8s;
+}
+.hero-right:hover img{filter:grayscale(0%);}
+.hero-caption{
+  position:absolute;bottom:1.5rem;left:1.5rem;
+  font-family:'DM Mono',monospace;
+  font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.65);max-width:30ch;line-height:1.6;
+}
+
+/* TICKER */
+.ticker-wrap{
+  overflow:hidden;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:.75rem 0;
+}
+.ticker{display:flex;gap:3rem;animation:ticker 24s linear infinite;white-space:nowrap;}
+@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.t-item{
+  font-family:'DM Mono',monospace;
+  font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--gray);flex-shrink:0;
+}
+.t-dot{color:var(--accent);margin:0 .8rem;}
+
+/* STRIP */
+.strip{display:flex;border-bottom:1px solid var(--border);}
+.strip-cell{
+  flex:1;padding:1.1rem 1.8rem;
+  border-right:1px solid var(--border);
+}
+.strip-cell:last-child{border-right:none;}
+.strip-label{
+  font-family:'DM Mono',monospace;
+  font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--gray);margin-bottom:.3rem;
+}
+.strip-val{font-size:.95rem;font-style:italic;}
+
+/* SECTION HEADER */
+.sec-head{
+  display:flex;align-items:baseline;gap:1.5rem;
+  padding:2.5rem 3rem 1.5rem;
+  border-bottom:1px solid var(--border);
+}
+.sec-num{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;color:var(--gray);}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,4vw,3.5rem);letter-spacing:.02em;}
+
+/* PROJECT */
+.project{
+  display:grid;grid-template-columns:1fr 1fr;
+  border-bottom:1px solid var(--border);min-height:74vh;
+  opacity:0;transform:translateY(24px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+.project.visible{opacity:1;transform:translateY(0);}
+.project.flip .proj-img{order:-1;}
+
+.proj-img{position:relative;overflow:hidden;background:#111;}
+.proj-img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .8s cubic-bezier(.25,.46,.45,.94);
+}
+.project:hover .proj-img img{transform:scale(1.04);}
+
+.proj-badge{
+  position:absolute;top:1.5rem;left:1.5rem;
+  font-family:'DM Mono',monospace;
+  font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--cream);color:var(--black);padding:.3rem .65rem;
+}
+.proj-tag-accent{
+  position:absolute;bottom:1.5rem;right:1.5rem;
+  font-family:'DM Mono',monospace;
+  font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--accent);color:white;padding:.3rem .7rem;
+}
+
+.proj-content{
+  padding:3rem;display:flex;flex-direction:column;justify-content:space-between;
+  border-left:1px solid var(--border);
+}
+.project.flip .proj-content{border-left:none;border-right:1px solid var(--border);}
+
+.proj-num{
+  font-family:'DM Mono',monospace;
+  font-size:.6rem;letter-spacing:.1em;color:var(--gray);margin-bottom:.8rem;
+}
+.proj-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.5rem,4vw,4.5rem);line-height:.92;margin-bottom:.5rem;
+}
+.proj-cat{
+  font-family:'DM Mono',monospace;
+  font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:2rem;
+}
+.proj-desc{
+  font-size:1.1rem;line-height:1.75;color:var(--mid);
+  margin-bottom:2rem;max-width:42ch;
+}
+.proj-desc strong{font-weight:400;color:var(--black);}
+.proj-details{
+  border-top:1px solid var(--border);padding-top:1.5rem;
+  display:flex;flex-direction:column;gap:.6rem;
+}
+.detail{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;}
+.d-label{
+  font-family:'DM Mono',monospace;
+  font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--gray);flex-shrink:0;
+}
+.d-val{font-size:.95rem;font-style:italic;text-align:right;}
+
+/* PROCESS GRID */
+.proc-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-bottom:1px solid var(--border);
+}
+.proc-cell{
+  position:relative;aspect-ratio:3/4;overflow:hidden;
+  border-right:1px solid var(--border);background:#111;
+}
+.proc-cell:last-child{border-right:none;}
+.proc-cell img{
+  width:100%;height:100%;object-fit:cover;
+  filter:grayscale(15%);
+  transition:filter .5s,transform .6s;
+}
+.proc-cell:hover img{filter:grayscale(0%);transform:scale(1.04);}
+.proc-label{
+  position:absolute;bottom:1rem;left:1rem;
+  font-family:'DM Mono',monospace;
+  font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.8);
+}
+
+/* SWATCHES */
+.swatches{display:flex;border-bottom:1px solid var(--border);}
+.swatch{flex:1;height:56px;position:relative;}
+.swatch-label{
+  position:absolute;bottom:.5rem;left:.6rem;
+  font-family:'DM Mono',monospace;
+  font-size:.48rem;letter-spacing:.08em;text-transform:uppercase;
+  color:rgba(255,255,255,.8);
+}
+
+/* ABOUT */
+.about{
+  display:grid;grid-template-columns:1fr 1fr;
+  border-bottom:1px solid var(--border);
+}
+.about-text{
+  padding:4rem 3rem;
+  border-right:1px solid var(--border);
+}
+.about-text h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.5rem,5vw,5rem);line-height:.9;margin-bottom:2rem;
+}
+.about-text p{
+  font-size:1.15rem;line-height:1.75;max-width:44ch;
+  margin-bottom:1.4rem;color:var(--mid);
+}
+.about-text em{color:var(--accent);font-style:italic;}
+.about-text strong{font-weight:400;color:var(--black);}
+.about-skills{padding:4rem 3rem;display:flex;flex-direction:column;gap:2.5rem;}
+.skill-group h3{
+  font-family:'DM Mono',monospace;
+  font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gray);margin-bottom:.8rem;
+  padding-bottom:.5rem;border-bottom:1px solid var(--border);
+}
+.skill-list{display:flex;flex-wrap:wrap;gap:.3rem;list-style:none;}
+.skill-list li{font-size:.95rem;font-style:italic;color:var(--mid);padding:.15rem 0;}
+.skill-list li::after{content:", ";}
+.skill-list li:last-child::after{content:"";}
+
+/* CONTACT */
+.contact{
+  padding:5rem 3rem;display:grid;
+  grid-template-columns:1fr 1fr;align-items:end;gap:4rem;
+  border-bottom:1px solid var(--border);
+}
+.contact-cta h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(3rem,7vw,7rem);line-height:.9;margin-bottom:1.5rem;
+}
+.contact-cta h2 em{font-style:normal;color:var(--accent);}
+.contact-cta p{font-size:1.15rem;line-height:1.65;max-width:40ch;color:var(--mid);}
+.contact-links{display:flex;flex-direction:column;}
+.contact-link{
+  display:flex;flex-direction:column;gap:.2rem;
+  text-decoration:none;color:var(--black);
+  border-bottom:1px solid var(--border);padding:1.4rem 0;
+  transition:border-color .2s;
+}
+.contact-link:hover{border-color:var(--black);}
+.cl-label{
+  font-family:'DM Mono',monospace;
+  font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);
+}
+.cl-val{font-size:1.1rem;font-style:italic;}
+
+footer{
+  padding:1.5rem 3rem;display:flex;
+  justify-content:space-between;align-items:center;
+}
+footer span{
+  font-family:'DM Mono',monospace;
+  font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(18px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* PLACEHOLDER helper — muestra ruta de imagen cuando no hay src real */
+.proj-img img[src*="unsplash"],
+.proc-cell img[src*="unsplash"],
+.hero-right img[src*="unsplash"]{
+  opacity:.55;
+}
+
+@media(max-width:768px){
+  nav{padding:1.2rem 1.5rem;}
+  .nav-links{gap:1.5rem;}
+  .hero,.about{grid-template-columns:1fr;}
+  .hero-right{min-height:55vw;}
+  .hero-left,.about-text,.about-skills{padding:3rem 1.5rem;}
+  .about-text{border-right:none;border-bottom:1px solid var(--border);}
+  .strip{flex-wrap:wrap;}
+  .strip-cell{flex:0 0 50%;border-bottom:1px solid var(--border);}
+  .project{grid-template-columns:1fr;}
+  .project.flip .proj-img{order:0;}
+  .proj-img{min-height:55vw;}
+  .proj-content{border-left:none!important;border-right:none!important;padding:2rem 1.5rem;}
+  .proc-grid{grid-template-columns:1fr;}
+  .proc-cell{border-right:none;border-bottom:1px solid var(--border);aspect-ratio:4/3;}
+  .swatches{flex-wrap:wrap;}
+  .swatch{flex:0 0 25%;height:48px;}
+  .contact{grid-template-columns:1fr;padding:3rem 1.5rem;}
+  .sec-head{padding:2rem 1.5rem 1.2rem;}
+  footer{padding:1.2rem 1.5rem;flex-direction:column;gap:.5rem;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<nav>
+  <a href="#" class="nav-logo">Aarón Bayón</a>
+  <ul class="nav-links">
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#sobre">Sobre mí</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO
+  IMAGEN: una de las editoriales de Rafael Caetano (fondo oscuro, cinturón visible)
+  → cambia src por: src="fotos/rafael_editorial_hero.jpg"
+-->
+<section class="hero">
+  <div class="hero-left">
+    <div>
+      <h1 class="hero-title">
+        <span>Aarón</span><br>
+        <span class="red">Bayón</span>
+      </h1>
+      <div class="hero-desc">
+        <p>Diseño y desarrollo calzado y accesorios desde el concepto hasta el prototipo. <em>Técnica al servicio de la identidad.</em></p>
+      </div>
+    </div>
+    <div class="hero-meta">
+      <span>Diseñador de calzado y accesorios</span>
+      <span>Elche / Alicante — España</span>
+      <span>Disponible para incorporación inmediata</span>
+      <span>Abierto a reubicación</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="fotos/rafael_editorial_hero.jpeg"
+         alt="Rafael Caetano SPFW25 — cinturón diseñado y fabricado por Aarón Bayón" />
+    <span class="hero-caption">Rafael Caetano SPFW N58 · Cinturón diseñado y fabricado por Aarón Bayón</span>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="t-item">Calzado<span class="t-dot">·</span></span>
+    <span class="t-item">Accesorios<span class="t-dot">·</span></span>
+    <span class="t-item">Patronaje<span class="t-dot">·</span></span>
+    <span class="t-item">Modelaje<span class="t-dot">·</span></span>
+    <span class="t-item">Diseño técnico<span class="t-dot">·</span></span>
+    <span class="t-item">Prototipos<span class="t-dot">·</span></span>
+    <span class="t-item">SPFW N58<span class="t-dot">·</span></span>
+    <span class="t-item">Pedro Miralles<span class="t-dot">·</span></span>
+    <span class="t-item">Elche<span class="t-dot">·</span></span>
+    <span class="t-item">Calzado<span class="t-dot">·</span></span>
+    <span class="t-item">Accesorios<span class="t-dot">·</span></span>
+    <span class="t-item">Patronaje<span class="t-dot">·</span></span>
+    <span class="t-item">Modelaje<span class="t-dot">·</span></span>
+    <span class="t-item">Diseño técnico<span class="t-dot">·</span></span>
+    <span class="t-item">Prototipos<span class="t-dot">·</span></span>
+    <span class="t-item">SPFW N58<span class="t-dot">·</span></span>
+    <span class="t-item">Pedro Miralles<span class="t-dot">·</span></span>
+    <span class="t-item">Elche<span class="t-dot">·</span></span>
+  </div>
+</div>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-cell">
+    <div class="strip-label">Formación</div>
+    <div class="strip-val">IES Sixto Marco · Elche</div>
+  </div>
+  <div class="strip-cell">
+    <div class="strip-label">Experiencia</div>
+    <div class="strip-val">Pedro Miralles · 2026</div>
+  </div>
+  <div class="strip-cell">
+    <div class="strip-label">Pasarela</div>
+    <div class="strip-val">SPFW N58 · São Paulo</div>
+  </div>
+  <div class="strip-cell">
+    <div class="strip-label">Disponibilidad</div>
+    <div class="strip-val">Incorporación inmediata</div>
+  </div>
+</div>
+
+<!-- PROYECTOS -->
+<section id="proyectos">
+  <div class="sec-head">
+    <span class="sec-num">—</span>
+    <h2 class="sec-title">Proyectos</h2>
+  </div>
+
+  <!-- 01 RAFAEL CAETANO
+    IMAGEN PRINCIPAL: foto pasarela SPFW (cinturón burdeos, luz de runway)
+    → src="fotos/rafael_pasarela_01.jpg"
+  -->
+  <article class="project" data-obs>
+    <div class="proj-img">
+      <img src="fotos/rafael_pasarela_01.jpg"
+           alt="Rafael Caetano SPFW25 — pasarela" />
+      <span class="proj-badge">Colaboración de marca</span>
+      <span class="proj-tag-accent">SPFW N58 — Pasarela</span>
+    </div>
+    <div class="proj-content">
+      <div>
+        <p class="proj-num">01 —</p>
+        <h3 class="proj-name">Rafael Caetano</h3>
+        <p class="proj-cat">Cinturones · São Paulo Fashion Week N58</p>
+        <p class="proj-desc">
+          Rafael Caetano me contactó para diseñar y fabricar los cinturones de su colección para la SPFW 2025. Los diseñé desde cero: concepto, patronaje, elección de materiales y producción artesanal completa.
+          <br><br>
+          El reto fue técnico: la hebilla maxi impresa en 3D generaba puntos de estrés en el cuero al flexionar. Lo resolví con un <strong>sistema de cierre por tensión sin aguijón</strong>, basado en fricción cuero contra cuero. El cinturón salió en pasarela exactamente como lo concebí.
+        </p>
+      </div>
+      <div class="proj-details">
+        <div class="detail"><span class="d-label">Rol</span><span class="d-val">Diseño y fabricación completa</span></div>
+        <div class="detail"><span class="d-label">Materiales</span><span class="d-val">Vaquetilla · hebilla 3D laminada</span></div>
+        <div class="detail"><span class="d-label">Colores</span><span class="d-val">Negro · burdeos · camel</span></div>
+        <div class="detail"><span class="d-label">Resultado</span><span class="d-val">Pasarela SPFW N58 · São Paulo 2025</span></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- PROCESS GRID RAFAEL
+    CELDA 1: foto tuya trabajando (b&w, montando hebilla) → src="fotos/rafael_proceso_fabricacion.jpg"
+    CELDA 2: still life cinturones enrollados rojos sobre negro → src="fotos/rafael_cinturones_stilllife.jpg"
+    CELDA 3: editorial campaña (fondo oscuro, modelo con cinturón) → src="fotos/rafael_editorial_campaña.jpg"
+  -->
+  <div class="proc-grid">
+    <div class="proc-cell">
+      <img src="fotos/rafael_proceso_fabricacion.jpeg" alt="Fabricación" />
+      <span class="proc-label">Fabricación · montado de hebilla</span>
+    </div>
+    <div class="proc-cell">
+      <img src="fotos/rafael_cinturones_stilllife.jpg" alt="Producción" />
+      <span class="proc-label">Producción · gama de colores</span>
+    </div>
+    <div class="proc-cell">
+      <img src="fotos/rafael_editorial_campaña.jpeg" alt="Editorial" />
+      <span class="proc-label">Editorial · campaña de colección</span>
+    </div>
+  </div>
+
+  <!-- 02 LOLITA
+    IMAGEN: line-up de los stilettos (imagen con los 6 en fila) → src="fotos/lolita_lineup.jpg"
+  -->
+  <article class="project flip" data-obs>
+    <div class="proj-content">
+      <div>
+        <p class="proj-num">02 —</p>
+        <h3 class="proj-name">Lolita</h3>
+        <p class="proj-cat">Colección cápsula · Calzado con tacón · WIP</p>
+        <p class="proj-desc">
+          Calzado con tacón diseñado para un público que la industria ignora: masculinidades, identidades no-binarias y girlies que quieren ir al club con algo que los represente de verdad.
+          <br><br>
+          El concepto parte de una tensión: lo inocente contra lo transgresor. Tweed rosa y lazos que chocan con cuero negro, tachuelas y estructuras de arnés. <strong>No es decoración: es toma de posición.</strong>
+          <br><br>
+          6 stilettos + 6 loafers. Ficha técnica completa, patronaje y prototipo real.
+        </p>
+      </div>
+      <div class="proj-details">
+        <div class="detail"><span class="d-label">Piezas</span><span class="d-val">6 stilettos + 6 loafers</span></div>
+        <div class="detail"><span class="d-label">Materiales</span><span class="d-val">Nappa negra · tweed rosa · herrajes níquel</span></div>
+        <div class="detail"><span class="d-label">Incluye</span><span class="d-val">Fichas técnicas + patronaje + prototipo</span></div>
+        <div class="detail"><span class="d-label">Estado</span><span class="d-val">Work in progress</span></div>
+      </div>
+    </div>
+    <div class="proj-img">
+      <img src="fotos/lolita_lineup.jpg"
+           alt="Colección Lolita" />
+      <span class="proj-badge">Colección propia</span>
+    </div>
+  </article>
+
+  <!-- 03 BAYON FT
+    IMAGEN PRINCIPAL: foto cenital todos los arneses en colores sobre tabla de corte
+    → src="fotos/bayonft_todos_colores.jpg"
+  -->
+  <article class="project" data-obs>
+    <div class="proj-img">
+      <img src="fotos/bayonft_todos_colores.jpg"
+           alt="Bayon FT — gama de colores" />
+      <span class="proj-badge">Desarrollo propio</span>
+    </div>
+    <div class="proj-content">
+      <div>
+        <p class="proj-num">03 —</p>
+        <h3 class="proj-name">Bayon FT</h3>
+        <p class="proj-cat">Accesorios de cuero · Desarrollo y producción</p>
+        <p class="proj-desc">
+          Un arnés de cuero diseñado para llevar encima de ropa. La referencia viene de la estética fetish, pero la intención es descontextualizarla: sacarla del club y llevarla al armario cotidiano.
+          <br><br>
+          Vaquetilla a sangre sin costuras perimetrales, hebillas de níquel pulido, estructura halter que abraza el torso. <strong>Fabricado íntegramente a mano.</strong> Disponible en más de 8 colores, distribuido en España, Portugal y Brasil.
+        </p>
+      </div>
+      <div class="proj-details">
+        <div class="detail"><span class="d-label">Material</span><span class="d-val">Vaquetilla 1.2mm · raw edge</span></div>
+        <div class="detail"><span class="d-label">Herrajes</span><span class="d-val">Níquel pulido · hebillas forradas</span></div>
+        <div class="detail"><span class="d-label">Colores</span><span class="d-val">+8 variantes</span></div>
+        <div class="detail"><span class="d-label">Distribución</span><span class="d-val">España · Portugal · Brasil</span></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- COLOR SWATCHES -->
+  <div class="swatches">
+    <div class="swatch" style="background:#0C0C0C"><span class="swatch-label">Negro</span></div>
+    <div class="swatch" style="background:#6B1B2A"><span class="swatch-label">Burdeos</span></div>
+    <div class="swatch" style="background:#C0392B"><span class="swatch-label">Rojo</span></div>
+    <div class="swatch" style="background:#C94080"><span class="swatch-label">Rosa</span></div>
+    <div class="swatch" style="background:#A0522D"><span class="swatch-label">Camel</span></div>
+    <div class="swatch" style="background:#B8B8B8"><span class="swatch-label">Plateado</span></div>
+    <div class="swatch" style="background:#1B4D3E"><span class="swatch-label">Verde</span></div>
+    <div class="swatch" style="background:#1B3A6B"><span class="swatch-label">Azul</span></div>
+  </div>
+
+  <!-- PROCESS GRID BAYON FT
+    CELDA 1: flatlay negro con herramientas (Knipex, alesna, hilo rojo, arnés) → src="fotos/bayonft_herramientas.jpg"
+    CELDA 2: foto tuya b&w trabajando en el taller → src="fotos/bayonft_aaronbw.jpg"
+    CELDA 3: foto en Brasil (dos personas con arnés rojo y caqui) → src="fotos/bayonft_brasil.jpg"
+  -->
+  <div class="proc-grid">
+    <div class="proc-cell">
+      <img src="fotos/bayonft_herramientas.jpg" alt="Herramientas" />
+      <span class="proc-label">Proceso · corte y montado</span>
+    </div>
+    <div class="proc-cell">
+      <img src="fotos/bayonft_aaronbw.jpeg" alt="Fabricación" />
+      <span class="proc-label">Fabricación · íntegramente a mano</span>
+    </div>
+    <div class="proc-cell">
+      <img src="fotos/fotosbayonft_brasil.JPG" alt="Llevado" />
+      <span class="proc-label">Llevado · distribución internacional</span>
+    </div>
+  </div>
+
+  <!-- 04 BAYÓN CLOG
+    IMAGEN: foto cenital de los clogs negros llevados → src="fotos/clog_resultado.jpg"
+  -->
+  <article class="project flip" data-obs>
+    <div class="proj-content">
+      <div>
+        <p class="proj-num">04 —</p>
+        <h3 class="proj-name">Bayón Clog</h3>
+        <p class="proj-cat">Calzado propio · Sketch → Producto terminado</p>
+        <p class="proj-desc">
+          Un ejercicio de desarrollo completo en solitario: del sketch a mano al zapato terminado. Compré los pisos, adquirí la horma de mi número, patroné, corté la piel y mandé a montar.
+          <br><br>
+          Clog de piel nappa negra con grabado propio <strong>"Bayón"</strong> en el empeine, plantilla de corcho y tira de cuero. Sin taller, sin maquinaria. Solo proceso, criterio y conocimiento técnico.
+        </p>
+      </div>
+      <div class="proj-details">
+        <div class="detail"><span class="d-label">Material</span><span class="d-val">Nappa negra · plantilla corcho</span></div>
+        <div class="detail"><span class="d-label">Proceso</span><span class="d-val">Sketch · patronaje · corte · montado</span></div>
+        <div class="detail"><span class="d-label">Detalle</span><span class="d-val">Grabado "Bayón" en empeine</span></div>
+        <div class="detail"><span class="d-label">Producción</span><span class="d-val">Desarrollo personal completo</span></div>
+      </div>
+    </div>
+    <div class="proj-img">
+      <img src="fotos/clog_resultado.jpg"
+           alt="Bayón Clog — resultado final" />
+      <span class="proj-badge">Calzado propio</span>
+    </div>
+  </article>
+
+  <!-- 05 TWIN PIX / CAMPER
+    IMAGEN: render Twin Pix con plumas rosas → src="fotos/camper_twinpix_render.jpg"
+  -->
+  <article class="project" data-obs>
+    <div class="proj-img">
+      <img src="fotos/camper_twinpix_render.png"
+           alt="Twin Pix — Camper" />
+      <span class="proj-badge">Análisis de marca</span>
+    </div>
+    <div class="proj-content">
+      <div>
+        <p class="proj-num">05 —</p>
+        <h3 class="proj-name">Twin Pix</h3>
+        <p class="proj-cat">Desarrollo de producto · Camper</p>
+        <p class="proj-desc">
+          Camper tiene una identidad muy clara: funcional, irónica, radicalmente no-fashion. Este proyecto nació de preguntarme qué pasaría si llevase esa actitud al extremo.
+          <br><br>
+          Analicé el ADN de la marca y desarrollé un loafer con pelo sintético y suela EVA acanalada. <strong>Incluye patronaje completo, BOM y escandallo de costes: 34,75 €/par.</strong>
+        </p>
+      </div>
+      <div class="proj-details">
+        <div class="detail"><span class="d-label">Horma</span><span class="d-val">Twin Pix 233190 · N.º 41</span></div>
+        <div class="detail"><span class="d-label">Materiales</span><span class="d-val">Nappa lisa · pelo sintético · EVA acanalada</span></div>
+        <div class="detail"><span class="d-label">Coste prod.</span><span class="d-val">34,75 €/par</span></div>
+        <div class="detail"><span class="d-label">Incluye</span><span class="d-val">Patronaje + BOM + observaciones técnicas</span></div>
+      </div>
+    </div>
+  </article>
+
+</section>
+
+<!-- SOBRE MÍ -->
+<section id="sobre" class="about">
+  <div class="about-text">
+    <h2>Sobre<br>mí</h2>
+    <p>Diseño y desarrollo calzado y accesorios desde el concepto hasta el prototipo. Empecé en Diseño de Producto en Madrid, pero necesitaba entender cómo se fabrican realmente las cosas: eso me llevó a Elche, al corazón de la industria zapatera española.</p>
+    <p>No concibo el diseño sin técnica, ni la técnica sin criterio. Domino el proceso completo —patronaje, materiales, escandallos— y lo uso para hacer viable lo que a primera vista parece imposible.</p>
+    <p><em>Mi diferencial es el equilibrio entre identidad visual y rigor industrial.</em></p>
+    <p>Actualmente trabajo como <strong>modelista-patronista en Pedro Miralles</strong>, donde roto por las áreas clave de fabricación: cortado, aparado y montado.</p>
+  </div>
+  <div class="about-skills">
+    <div class="skill-group">
+      <h3>Diseño y desarrollo</h3>
+      <ul class="skill-list">
+        <li>Footwear design &amp; prototyping</li>
+        <li>Pattern making</li>
+        <li>Tech packs &amp; spec sheets</li>
+        <li>Hardware &amp; accessories design</li>
+        <li>AI-assisted visualization</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <h3>Proceso industrial</h3>
+      <ul class="skill-list">
+        <li>Cortado</li>
+        <li>Aparado</li>
+        <li>Montado</li>
+        <li>Escandallos &amp; BOM</li>
+        <li>Modelaje sobre horma</li>
+        <li>Producción en cuero</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <h3>Software</h3>
+      <ul class="skill-list">
+        <li>Rhinoceros 3D</li>
+        <li>Adobe Illustrator</li>
+        <li>Photoshop</li>
+        <li>InDesign</li>
+        <li>Excel</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <h3>Idiomas</h3>
+      <ul class="skill-list">
+        <li>Español (nativo)</li>
+        <li>Inglés (B1)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="contact">
+  <div class="contact-cta">
+    <h2>Hablemos<br>de <em>diseño</em></h2>
+    <p>Disponible para incorporación inmediata. Abierto a reubicación nacional e internacional. Buscando un entorno donde la técnica y la creatividad convivan.</p>
+  </div>
+  <div class="contact-links">
+    <a href="mailto:aaronbaymay@gmail.com" class="contact-link">
+      <span class="cl-label">Email</span>
+      <span class="cl-val">aaronbaymay@gmail.com</span>
+    </a>
+    <a href="tel:+34608300457" class="contact-link">
+      <span class="cl-label">Teléfono</span>
+      <span class="cl-val">+34 608 300 457</span>
+    </a>
+    <a href="https://linkedin.com/in/aaronbayon" target="_blank" class="contact-link">
+      <span class="cl-label">LinkedIn</span>
+      <span class="cl-val">linkedin.com/in/aaronbayon</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span>Aarón Bayón · Portfolio 2026</span>
+  <span>Diseñador de calzado y accesorios · Elche, España</span>
+</footer>
+
+<script>
+// Cursor
+const cur = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cur.style.left = e.clientX + 'px';
+  cur.style.top = e.clientY + 'px';
+});
+document.querySelectorAll('a, .project, img, .proc-cell').forEach(el => {
+  el.addEventListener('mouseenter', () => cur.classList.add('big'));
+  el.addEventListener('mouseleave', () => cur.classList.remove('big'));
+});
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('[data-obs]').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
